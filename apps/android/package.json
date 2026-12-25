@@ -1,0 +1,16 @@
+{
+  "name": "biemza",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "tauri": "tauri",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --apk",
+    "android:build:split": "tauri android build --apk --split-per-abi",
+    "android:build:aab": "tauri android build --aab"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

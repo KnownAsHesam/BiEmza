@@ -1,0 +1,27 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "دسترسی‌های اپ موبایل بی‌امضا — فقط فایل‌های خود اپ و اشتراک‌گذاری؛ هیچ شبکه‌ای",
+  "platforms": ["android", "iOS"],
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "fs:allow-appdata-read-recursive",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+    {
+      "identifier": "fs:allow-appdata-write-recursive",
+      "allow": [{ "path": "$APPDATA/**" }]
+    },
+    {
+      "identifier": "fs:allow-appcache-read-recursive",
+      "allow": [{ "path": "$APPCACHE/**" }]
+    },
+    {
+      "identifier": "fs:allow-appcache-write-recursive",
+      "allow": [{ "path": "$APPCACHE/**" }]
+    },
+    "share:allow-share-file"
+  ]
+}

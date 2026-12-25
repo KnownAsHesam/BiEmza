@@ -1,0 +1,383 @@
+/* ============================================================
+   بی‌امزا — اپ (واحدها: rem = پیکسل طراحی با ضریب --u)
+   ============================================================ */
+.screen{position:relative;overflow:hidden;width:var(--w,100%);height:var(--h,100%);display:flex;flex-direction:column;background:var(--bg-screen);color:var(--fg)}
+@media (min-width:481px){.screen{border-radius:52rem;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 120px rgba(0,0,0,.45)}}
+:root[data-theme=light] .screen{box-shadow:0 0 0 1px rgba(23,23,28,.08),0 40px 120px rgba(0,0,0,.2)}
+
+/* ---------- آنبوردینگ ----------
+   چیدمان مستقیم در واحدِ طراحی (۱rem = ۱ واحد) — بدون transform و بدون
+   ضریبِ مقیاس. ضریبِ --u را DiaryApp هنگامِ آنبوردینگ تنظیم می‌کند تا روی
+   هر گوشیِ عمومی، قابِ ۴۰۲×۸۷۴ (مرجعِ app.zip) دقیقاً عرضِ صفحه را پر کند؛
+   بعد از آنبوردینگ ۱rem = ۱px می‌شود. */
+.ob{position:absolute;inset:0;z-index:10}
+.ob>div{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.top{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:62rem}
+.logo{width:48rem;height:48rem;margin-top:8rem;color:var(--fg);filter:drop-shadow(0 0 12rem rgba(255,255,255,.35))}
+.logo svg,.rlogo svg{width:100%;height:100%;display:block;overflow:visible}
+.rlogo{width:48rem;height:48rem;margin-top:8rem;color:var(--fg);filter:drop-shadow(0 0 14rem rgba(255,255,255,.5))}
+
+/* اسلاید ۱ — کارت‌های کج */
+.stack{position:relative;width:300rem;height:240rem;margin:auto 0}
+.card{position:absolute;left:0;top:calc(var(--i)*74rem);z-index:var(--z);width:100%;height:92rem;padding-inline:16rem 18rem;border-radius:28rem;display:flex;align-items:center;gap:12rem;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -10rem 18rem rgba(0,0,0,.14),0 18rem 30rem rgba(0,0,0,.5)}
+/* کجیِ کارت‌ها را gsap تنظیم می‌کند (انیمیشنِ ورودِ اسلاید ۱) */
+.c1{--z:2;background:linear-gradient(180deg,#ffc04d,#f08a1d)}
+.c2{--z:1;background:linear-gradient(180deg,#b4b8c3,#7f8290)}
+.c3{--z:3;background:linear-gradient(180deg,#56b7ff,#2a6fe6)}
+.avc{flex:none;width:44rem;height:44rem;border-radius:14rem;display:grid;place-items:center;font-style:normal;font-size:21rem;line-height:1;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 4rem 10rem rgba(0,0,0,.2)}
+.tx{flex:1;min-width:0;font:700 15rem/1.45 "Croissant";text-wrap:balance;text-shadow:0 1px 2rem rgba(0,0,0,.25)}
+.buy{margin-inline-start:auto;flex:none;height:30rem;padding-inline:13rem;border-radius:15rem;display:grid;place-items:center;font:700 12.5rem/1 "Croissant";background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+
+/* شیت پایین */
+.sheet{position:relative;z-index:5;width:100%;padding:70rem 44rem 84rem;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--fg);border:2rem solid transparent;border-bottom:0;border-radius:84rem 84rem 0 0;background:linear-gradient(var(--sheet),var(--sheet)) padding-box,linear-gradient(180deg,var(--edge) 0,rgba(255,255,255,.45) 14%,rgba(255,255,255,0) 36%) border-box}
+.rim{position:absolute;left:12%;right:12%;top:-26rem;height:52rem;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.25),transparent);filter:blur(8rem);pointer-events:none}
+.dots{display:flex;gap:6rem;align-items:center;color:var(--fg3)}
+.dots i{width:6rem;height:6rem;border-radius:3rem;background:currentColor}
+h1{margin:48rem 0 0;color:var(--fg);font:900 34rem/1.3 "Croissant";text-shadow:0 2rem 16rem rgba(0,0,0,.14)}
+:root[data-theme=light] h1{text-shadow:none}
+.l{display:block;overflow:hidden;padding:.32em 0 .2em;margin:-.32em 0 -.2em}
+.w{display:inline-block}
+.sub{margin:8rem 0 0;font:500 17rem/1.65 "Croissant";color:var(--fg2)}
+.cta{position:relative;overflow:hidden;width:100%;height:58rem;margin-top:52rem;border:0;border-radius:20rem;color:#fff;font:700 20rem/1.2 "Croissant";cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--btn-black);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.05),0 14rem 28rem rgba(0,0,0,.55);transition:transform .15s ease}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible{outline:2rem solid var(--accent);outline-offset:3rem}
+.shine{position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%)}
+.skip{position:absolute;z-index:30;top:calc(16rem + env(safe-area-inset-top,0px));left:16rem;height:34rem;padding-inline:14rem;border:0;border-radius:17rem;background:rgba(127,127,140,.18);color:var(--fg2);font:700 13rem/1 "Croissant";cursor:pointer;box-shadow:inset 0 0 0 1rem var(--line);transition:transform .15s ease}
+.skip:active{transform:scale(.94)}
+
+/* اسلایدهای ۲ تا ۵ — پس‌زمینه و پرتوها */
+.beam{position:absolute;top:0;left:50%;transform-origin:50% 0;pointer-events:none;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(150,185,255,.6),rgba(90,130,255,.16) 55%,transparent)}
+.b1{width:300rem;height:600rem;margin-left:-150rem}
+.b2{width:520rem;height:620rem;margin-left:-260rem;opacity:.5}
+.s-timeline{background:radial-gradient(60% 28% at 50% 6%,rgba(140,175,255,.4),transparent),linear-gradient(180deg,#17285c,#0b1230 40%,#06070c 72%)}
+.s-compose{background:radial-gradient(60% 28% at 50% 6%,rgba(255,150,190,.38),transparent),linear-gradient(180deg,#3c1730,#200b1c 40%,#0c060a 72%)}
+.s-compose .beam{background:linear-gradient(180deg,rgba(255,170,200,.55),rgba(255,90,160,.15) 55%,transparent)}
+.s-otd{background:radial-gradient(60% 28% at 50% 6%,rgba(120,220,190,.34),transparent),linear-gradient(180deg,#0e3328,#07231a 40%,#050d0a 72%)}
+.s-otd .beam{background:linear-gradient(180deg,rgba(150,235,205,.55),rgba(60,190,150,.15) 55%,transparent)}
+.s-private{background:radial-gradient(60% 28% at 50% 6%,rgba(180,150,255,.4),transparent),linear-gradient(180deg,#2a1a55,#170d33 40%,#08060f 72%)}
+.s-private .beam{background:linear-gradient(180deg,rgba(190,165,255,.55),rgba(120,90,220,.15) 55%,transparent)}
+.vfx{position:relative;width:340rem;height:340rem;margin:auto 0}
+/* تقویم اسلاید «این روز» کمی کوچک‌تر و با فاصله از شیت پایین */
+.s-otd .vfx{height:318rem}
+
+/* ماک‌آپ‌های اسلایدها */
+.minifeed{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14rem}
+.mini{display:flex;align-items:center;gap:10rem;height:58rem;padding:0 14rem;border-radius:20rem;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 14rem 26rem rgba(0,0,0,.4)}
+.mini:nth-child(1){transform:rotate(-3deg) translateX(8rem)}
+.mini:nth-child(2){transform:rotate(2deg) scale(1.05)}
+.mini:nth-child(3){transform:rotate(-1.5deg) translateX(-8rem)}
+.mtx{font:700 14rem/1 "Croissant";text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.mdot{flex:none;width:30rem;height:30rem;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5rem rgba(255,255,255,.55),0 4rem 10rem rgba(0,0,0,.2)}
+.mdot i{font-style:normal;font-size:15rem;line-height:1}
+.k1{background:linear-gradient(170deg,#ffc04d,#f08a1d)}
+.k2{background:linear-gradient(170deg,#a9adb9,#767a89)}
+.k3{background:linear-gradient(170deg,#56b7ff,#2a6fe6)}
+.k4{background:linear-gradient(170deg,#c9a7ff,#7b4fe0)}
+.k5{background:linear-gradient(170deg,#6fe3c1,#14a086)}
+.k6{background:linear-gradient(170deg,#ff9aa2,#ee5468)}
+.mockcomp{position:absolute;inset:0;margin:auto;width:270rem;height:236rem;padding:16rem;border-radius:28rem;background:#0d0d10;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.1),0 24rem 44rem rgba(0,0,0,.5);display:flex;flex-direction:column;gap:12rem}
+.mrow{display:flex;gap:8rem;justify-content:center}
+.mrow .mdot{width:26rem;height:26rem}
+.mtext{flex:1;border-radius:14rem;background:#131316;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.08);display:grid;place-items:center;color:rgba(255,255,255,.35);font:500 14rem "Croissant"}
+.mcta{height:40rem;border-radius:13rem;background:var(--btn-black);color:#fff;display:flex;align-items:center;justify-content:center;gap:8rem;font:700 13rem "Croissant";box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.mcta svg{width:15rem;height:15rem}
+.mockcal{position:absolute;inset:0;margin:auto;width:218rem;height:236rem;padding:16rem;border-radius:26rem;background:#0d0d10;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.1),0 24rem 44rem rgba(0,0,0,.5);display:flex;flex-direction:column;transform:translateY(-12rem) scale(.88)}
+.mchead{display:flex;gap:8rem;align-items:center;justify-content:center;color:#fff;font:700 15rem "Croissant"}
+.mchead svg{width:16rem;height:16rem;color:#8ff0d2}
+.mcgrid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8rem;margin-top:12rem}
+.mcgrid i{border-radius:50%;background:rgba(255,255,255,.1);aspect-ratio:1}
+.mcgrid i.hot{background:linear-gradient(180deg,#6fe3c1,#14a086);box-shadow:0 0 0 4rem rgba(111,227,193,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.mctag{display:flex;gap:6rem;align-items:center;justify-content:center;margin-top:10rem;height:32rem;border-radius:16rem;background:rgba(111,227,193,.15);color:#8ff0d2;font:700 12.5rem "Croissant"}
+.mctag svg{width:13rem;height:13rem}
+.mocklock{position:absolute;inset:0;display:grid;place-items:center}
+.lockball{width:150rem;height:150rem;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(170deg,#b39dff,#6d3ff0);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 20rem 40rem rgba(80,40,180,.45)}
+.lockball svg{width:56rem;height:56rem}
+.orbitstar{position:absolute;width:26rem;height:26rem;color:rgba(255,255,255,.75);top:16%;left:22%}
+.orbitstar.o2{top:64%;left:70%;width:18rem}
+
+/* ---------- تایم‌لاین ---------- */
+.tl{position:absolute;inset:0}
+.tcard{position:absolute;z-index:6;top:calc(14rem + env(safe-area-inset-top,0px));left:14rem;right:14rem;height:58rem;display:flex;align-items:center;justify-content:space-between;padding-inline:10rem;border-radius:16rem;background:var(--dock-bg);color:var(--nav-icon-on);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.06),0 12rem 26rem rgba(0,0,0,.42)}
+:root[data-theme=light] .tcard{box-shadow:inset 0 0 0 1rem rgba(23,23,28,.07),0 12rem 26rem rgba(30,34,60,.12)}
+.tbtn{width:46rem;height:46rem;border:0;border-radius:14rem;background:none;color:var(--nav-icon);display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.tbtn:active{transform:scale(.9);background:rgba(127,127,140,.18)}
+.tbtn:hover{background:rgba(127,127,140,.15)}
+.tbtn svg{width:22rem;height:22rem}
+.tlogo{width:32rem;height:32rem;color:var(--fg);filter:drop-shadow(0 0 8rem rgba(255,255,255,.3))}
+.tlogo svg{width:100%;height:100%;overflow:visible}
+
+.feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(96rem + env(safe-area-inset-top,0px)) 20rem 176rem;display:flex;flex-direction:column;gap:16rem}
+.feed::-webkit-scrollbar{display:none}
+
+/* امروز در گذشته */
+.otd{margin:2rem 0 4rem;padding:16rem 14rem 6rem;border-radius:22rem;background:var(--card2);box-shadow:inset 0 0 0 1rem var(--line)}
+.otd h2{display:flex;gap:8rem;align-items:center;font:700 14.5rem "Croissant";color:var(--fg2);margin:0 0 12rem}
+.otd h2 svg{width:16rem;height:16rem;color:#8ff0d2}
+.otd-card{display:flex;align-items:center;gap:10rem;width:100%;border:0;margin-bottom:10rem;padding:10rem 14rem;border-radius:16rem;color:#fff;cursor:pointer;text-align:start;font-family:"Croissant";transition:transform .15s ease}
+.otd-card:active{transform:scale(.985)}
+.otd-x{flex:1;min-width:0;font:700 13.5rem/1.5 "Croissant";text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2rem rgba(0,0,0,.2)}
+.otd-y{flex:none;font:700 11.5rem "Croissant";background:rgba(0,0,0,.22);border-radius:10rem;padding:6rem 9rem;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.2)}
+
+/* کارت خاطره */
+.post{position:relative;flex:none;padding:24rem 22rem 16rem;border-radius:30rem;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -10rem 18rem rgba(0,0,0,.14),0 14rem 26rem rgba(0,0,0,.45)}
+.post p{margin:0;font:700 21rem/1.6 "Croissant";text-wrap:balance;text-shadow:0 1px 2rem rgba(0,0,0,.25)}
+.care{margin-top:14rem;padding:10rem 14rem;border-radius:16rem;background:rgba(0,0,0,.26);font:500 13rem/1.8 "Croissant"}
+:root[data-theme=light] .care{background:rgba(255,47,142,.12);color:#a3154e}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:18rem;gap:8rem}
+.ago{font:500 12.5rem "Croissant";color:rgba(255,255,255,.88);display:flex;gap:5rem;align-items:center}
+.ago i{font-style:normal;font-size:14rem}
+.acts{display:flex;gap:6rem}
+.acts button{width:34rem;height:34rem;border:0;border-radius:12rem;background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.18)}
+.acts button:active{transform:scale(.9)}
+.acts svg{width:16rem;height:16rem}
+.acts .del.ask{width:auto;padding-inline:10rem;font:700 12rem "Croissant";color:#ffd2dd;background:rgba(0,0,0,.3)}
+
+/* خالی */
+.empty-hero{margin:120rem 10rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6rem}
+.eh-star{width:64rem;height:64rem;color:var(--fg3);filter:drop-shadow(0 0 16rem rgba(255,255,255,.25))}
+.eh-star svg{width:100%;height:100%;overflow:visible}
+.eh-t{margin:10rem 0 0;font:900 22rem/1.7 "Croissant";color:var(--fg);white-space:pre-line}
+.eh-h{margin:0;font:500 14rem "Croissant";color:var(--fg3)}
+.empty{margin:40rem 0;text-align:center;color:var(--fg3);font:500 15rem/1.8 "Croissant"}
+
+/* چیپ حس */
+.mchip{display:inline-flex;align-items:center;gap:6rem;height:34rem;padding-inline:8rem 14rem;border:0;border-radius:17rem;background:var(--card2);color:var(--fg);font:700 13rem/1 "Croissant";cursor:pointer;box-shadow:inset 0 0 0 1rem var(--line);position:relative;transition:transform .15s ease}
+.mchip:active{transform:scale(.94)}
+.mchip i{font-style:normal;font-size:15rem;line-height:1}
+.mchip.on{background:var(--g);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6rem 14rem rgba(0,0,0,.28)}
+/* چیپ «همه» — گرادیانی ندارد؛ در حالت انتخاب، سیاهِ دکمه‌ها */
+.mchip.mall.on{background:var(--btn-black);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* فیلتر حس — پنجرهٔ کارتی، دقیقاً بالای ناوبری (با اینست پایین دستگاه)
+   با هر تعداد برچسب هم نمی‌شکند: اسکرول داخلی + شبکهٔ مرتب */
+.moodwin{position:absolute;z-index:7;bottom:calc(102rem + env(safe-area-inset-bottom,0px));left:14rem;right:14rem;border-radius:26rem;background:var(--dock-bg);padding:14rem 14rem 16rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.06),0 18rem 44rem rgba(0,0,0,.5);transform-origin:50% 100%}
+:root[data-theme=light] .moodwin{box-shadow:inset 0 0 0 1rem rgba(23,23,28,.06),0 18rem 44rem rgba(30,34,60,.16)}
+.mw-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10rem}
+.mw-t{display:flex;gap:8rem;align-items:center;font:700 14rem "Croissant";color:var(--fg2)}
+.mw-t svg{width:16rem;height:16rem}
+.mw-x{width:32rem;height:32rem;border:0;border-radius:11rem;background:none;color:var(--fg2);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease}
+.mw-x:active{transform:scale(.88)}
+.mw-x svg{width:14rem;height:14rem}
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118rem,1fr));gap:8rem;max-height:296rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2rem 2rem 4rem}
+.mw-grid::-webkit-scrollbar{display:none}
+.mw-grid .mchip{width:100%;justify-content:center}
+.pt{position:absolute;left:50%;top:50%;width:14rem;height:14rem;margin:-7rem 0 0 -7rem;pointer-events:none;z-index:5}
+
+/* ---------- ناوبری پایین: پیل + دکمهٔ سیاه وسط ---------- */
+.dock2{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:0 24rem calc(24rem + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4rem;height:62rem;padding:0 12rem;border-radius:19rem;background:var(--dock-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.05),0 16rem 32rem rgba(0,0,0,.5)}
+:root[data-theme=light] .pill{box-shadow:inset 0 0 0 1rem rgba(23,23,28,.06),0 16rem 32rem rgba(30,34,60,.16)}
+.dbtn{width:48rem;height:48rem;border:0;border-radius:14rem;background:none;color:var(--nav-icon);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.dbtn svg{width:21rem;height:21rem}
+.dbtn.cur{color:var(--nav-icon-on);background:rgba(127,127,140,.16);box-shadow:inset 0 0 0 1rem var(--line)}
+.dbtn:active{transform:scale(.88);background:rgba(127,127,140,.2)}
+.dslot{width:66rem;flex:none}
+/* دکمهٔ سیاه وسط — باید با پدینگِ امنِ داک بالا برود (اینت پایین گوشی)،
+   وگرنه روی گوشی‌های edge-to-edge از پیل پایین‌تر می‌افتد */
+.fab{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(44rem + env(safe-area-inset-bottom,0px));width:66rem;height:66rem;border:0;border-radius:50%;background:var(--btn-black);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.05),0 16rem 30rem rgba(0,0,0,.6)}
+.fab svg{width:26rem;height:26rem}
+.fab:active{transform:translateX(-50%) scale(.9)}
+
+/* ---------- شیت‌ها ---------- */
+.scrim{position:absolute;inset:0;z-index:25;visibility:hidden;opacity:0;background:rgba(0,0,0,.62)}
+/* پدینگ پایین شیت: اینتِ پایین گوشی + نفس اضافه — تا دکمهٔ «امضای امروز»
+   زیر دکمه‌های سیستمی گوشی نرود */
+.comp{position:absolute;z-index:30;left:0;right:0;bottom:var(--kb,0px);padding:34rem 24rem calc(36rem + env(safe-area-inset-bottom,0px));border:2rem solid transparent;border-bottom:0;border-radius:56rem 56rem 0 0;color:var(--fg);background:linear-gradient(var(--sheet),var(--sheet)) padding-box,linear-gradient(180deg,var(--edge) 0,rgba(255,255,255,.45) 14%,rgba(255,255,255,0) 40%) border-box}
+.comp h2{margin:0 0 16rem;text-align:center;font:900 26rem/1.4 "Croissant"}
+.xbtn{position:absolute;top:16rem;left:16rem;width:40rem;height:40rem;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--card2);color:var(--fg2);box-shadow:inset 0 0 0 1rem var(--line)}
+.xbtn svg{width:17rem;height:17rem}
+.moods{display:flex;gap:8rem;flex-wrap:wrap;justify-content:center;margin-bottom:16rem}
+.ta{display:block;width:100%;height:150rem;resize:none;border:0;border-radius:24rem;padding:18rem 20rem;background:var(--input);color:var(--fg);font:500 19rem/1.7 "Croissant";outline:0;box-shadow:inset 0 0 0 1rem var(--line)}
+.ta:focus{box-shadow:inset 0 0 0 1.5rem rgba(255,47,142,.6)}
+.ta::placeholder{color:var(--fg3)}
+.cf{display:flex;justify-content:space-between;margin:10rem 6rem 16rem;font:500 13rem/1.4 "Croissant";color:var(--fg3)}
+.send:disabled{opacity:.4;cursor:default}
+
+/* ---------- برچسب‌های اختصاصی (کاستوم) ---------- */
+.madd{border-style:dashed;color:var(--fg2)}
+.madd svg{width:13rem;height:13rem}
+.mmanage{color:var(--fg2)}
+.mmanage svg{width:13rem;height:13rem}
+.madd.on,.mmanage.on{background:var(--btn-black);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.moodform{display:flex;flex-wrap:wrap;gap:8rem;align-items:center;padding:12rem;border-radius:18rem;background:var(--card2);box-shadow:inset 0 0 0 1rem var(--line);margin:-6rem 0 14rem}
+.mf-emoji{width:46rem;height:40rem;border:0;border-radius:12rem;background:var(--input);color:var(--fg);font-size:17rem;text-align:center;outline:0;box-shadow:inset 0 0 0 1rem var(--line)}
+.mf-name{flex:1;min-width:110rem;height:40rem;border:0;border-radius:12rem;background:var(--input);color:var(--fg);padding-inline:12rem;font:600 14rem "Croissant";outline:0;box-shadow:inset 0 0 0 1rem var(--line)}
+.mf-name::placeholder{color:var(--fg3)}
+.mf-colors{display:flex;gap:6rem;width:100%}
+.mf-colors .sw{width:26rem;height:26rem;border-radius:50%;border:0;cursor:pointer;opacity:.72}
+.mf-colors .sw.on{opacity:1;box-shadow:0 0 0 2rem var(--fg)}
+.mf-acts{display:flex;gap:8rem;width:100%}
+.mf-ok{flex:1;height:36rem;border:0;border-radius:12rem;background:var(--accent);color:#fff;font:700 13rem "Croissant";cursor:pointer}
+.mf-no{flex:1;height:36rem;border:0;border-radius:12rem;background:var(--input);color:var(--fg2);font:700 13rem "Croissant";cursor:pointer;box-shadow:inset 0 0 0 1rem var(--line)}
+.mlist{list-style:none;margin:-4rem 0 14rem;padding:4rem 6rem;border-radius:18rem;background:var(--card2);box-shadow:inset 0 0 0 1rem var(--line);display:flex;flex-direction:column}
+.mlist li{display:flex;align-items:center;gap:10rem;padding:7rem 2rem}
+.mlist li + li{box-shadow:inset 0 1px 0 var(--line)}
+.mlist b{flex:1;font:700 13.5rem "Croissant";min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlist .mdot{width:26rem;height:26rem}
+.mlist .mdot i{font-size:12rem}
+.mlist .ml-acts{display:flex;gap:2rem}
+.mlist .ml-acts button{width:30rem;height:30rem;border:0;border-radius:10rem;background:none;color:var(--fg2);cursor:pointer;display:grid;place-items:center}
+.mlist .ml-acts button:disabled{opacity:.3;cursor:default}
+.mlist .ml-acts svg{width:15rem;height:15rem}
+.mlist .ml-del{color:#ff6d83}
+
+/* ---------- پیوست رسانه در کامپوزر ---------- */
+.mediarow{display:grid;grid-template-columns:repeat(3,1fr);gap:8rem;margin-top:12rem}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:6rem;height:40rem;border:0;border-radius:13rem;background:var(--card2);color:var(--fg2);font:700 11.5rem "Croissant";cursor:pointer;box-shadow:inset 0 0 0 1rem var(--line);position:relative;min-width:0;transition:transform .15s ease}
+.mbtn:active{transform:scale(.96)}
+.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbtn svg{width:16rem;height:16rem;flex:none}
+.mbtn:disabled{opacity:.45;cursor:default}
+.mbtn.rec{background:linear-gradient(170deg,#ff9aa2,#ee5468);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.rdot{width:9rem;height:9rem;border-radius:50%;background:#fff;animation:blip 1s infinite;flex:none}
+@keyframes blip{50%{opacity:.3}}
+.rt{font-variant-numeric:tabular-nums}
+.attrow{display:flex;flex-wrap:wrap;gap:8rem;margin-top:10rem}
+.att{position:relative}
+.att-img img{width:72rem;height:72rem;object-fit:cover;border-radius:14rem;display:block;box-shadow:inset 0 0 0 1rem var(--line)}
+.att-x{position:absolute;top:-6rem;left:-6rem;width:22rem;height:22rem;border:0;border-radius:50%;background:#17171a;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 3rem 8rem rgba(0,0,0,.4)}
+.att-x svg{width:10rem;height:10rem}
+.att-chip{display:inline-flex;align-items:center;gap:6rem;height:34rem;padding-inline:10rem 32rem;border-radius:17rem;background:var(--card2);box-shadow:inset 0 0 0 1rem var(--line);font:700 12rem "Croissant";color:var(--fg2);max-width:200rem}
+.att-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-chip .att-x{top:50%;transform:translateY(-50%);left:6rem}
+
+/* ---------- پیوست رسانه در کارت خاطره ----------
+   پخش‌کننده‌ها (ویس/ویدیو) دیگر «داخل» کارت پست نیستند — هر پست یک بستهٔ
+   کامل است: کارتِ پخش بالای کارتِ متن، جدا و مستقل (بسته‌بندی با .ewrap) */
+.ewrap{display:flex;flex-direction:column;gap:8rem;flex:none;min-width:0}
+.medialist{display:flex;flex-direction:column;gap:8rem;margin-top:10rem}
+.ewrap .medialist.m-above{margin-top:0}
+.mgrid{display:flex;gap:8rem;align-items:center;flex-wrap:wrap}
+.mthumb{width:96rem;height:96rem;padding:0;border:0;border-radius:16rem;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.08);display:block}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mload{display:block;width:100%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.06) 70%);background-size:220% 100%;animation:shimmer 1.2s infinite linear}
+@keyframes shimmer{to{background-position:-120% 0}}
+.mmore{font:700 12rem "Croissant";opacity:.8}
+
+
+/* ---------- اسلایدر قهوه‌وشیر (صدا) — از طراحی ارسالی کاربر ---------- */
+.coffee-milk{--cm-coffee-fill:oklch(0.72 0.15 48);--cm-coffee-word:#fff;--cm-coffee-num:#fff;--cm-milk-fill:rgba(255,255,255,.16);--cm-milk-word:rgba(255,255,255,.78);--cm-milk-num:rgba(255,255,255,.78);--cm-rule:rgba(255,255,255,.45)}
+.coffee-milk__hit{touch-action:none}
+.coffee-milk__hit:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:4px;border-radius:8px}
+
+/* ---------- کارت صدا (ویس/موزیک) — اورب سیال + قهوه‌وشیر ---------- */
+.acard{border-radius:22rem;background:rgba(0,0,0,.3);padding:12rem 12rem 4rem;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.16)}
+:root[data-theme=light] .acard{background:rgba(23,23,28,.07);box-shadow:inset 0 0 0 1rem rgba(23,23,28,.09)}
+.ac-top{display:flex;align-items:center;gap:10rem;position:relative;z-index:2}
+.ac-orb{flex:none;width:78rem;height:78rem;border-radius:50%;overflow:hidden;display:grid;place-items:center;opacity:.5;transform:scale(.84);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1);box-shadow:0 8rem 18rem rgba(0,0,0,.4)}
+.ac-orb.run{opacity:1;transform:scale(1)}
+.ac-orb .mload{width:100%;height:100%}
+.fluid-orb{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative}
+.fluid-orb__c{display:block;width:100%;height:100%}
+.ac-info{flex:1;min-width:0}
+.ac-title{display:block;font:700 14.5rem/1.45 "Croissant";color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2rem rgba(0,0,0,.28)}
+.ac-sub{display:block;font:500 11.5rem/1.5 "Croissant";color:rgba(255,255,255,.78)}
+.ac-play{flex:none;width:44rem;height:44rem;border:0;border-radius:50%;background:var(--btn-black);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6rem 14rem rgba(0,0,0,.4);transition:transform .15s ease}
+.ac-play:active{transform:scale(.88)}
+.ac-play svg{width:18rem;height:18rem}
+.ac-play:disabled{opacity:.5;cursor:default}
+/* نوار پیشرفت — راست‌به‌چپ مثل خود اپ */
+.ac-seek{position:relative;z-index:2;display:block;padding:10rem 2rem 0;cursor:pointer;touch-action:none}
+.ac-track{position:relative;height:6rem;border-radius:3rem;background:rgba(255,255,255,.2)}
+.ac-fill{position:absolute;top:0;bottom:0;right:0;border-radius:3rem;background:linear-gradient(270deg,rgba(255,255,255,.98),rgba(255,255,255,.72))}
+.ac-thumb{position:absolute;top:50%;width:12rem;height:12rem;border-radius:50%;background:#fff;transform:translate(50%,-50%);box-shadow:0 2rem 6rem rgba(0,0,0,.45)}
+.ac-times{display:flex;justify-content:space-between;font:600 10.5rem "Croissant";color:rgba(255,255,255,.82);margin-top:6rem;font-variant-numeric:tabular-nums}
+.ac-vol{position:relative;z-index:2;margin-top:2rem}
+.ac-err,.vc-err{margin:10rem 4rem 6rem;padding:8rem 12rem;border-radius:12rem;background:rgba(0,0,0,.32);color:#ffd2dd;font:700 12rem/1.6 "Croissant"}
+/* ---------- تم روشن: کارت صدا — متن‌های سفید تیره شوند، نوارها و قرص‌ها دیده شوند ----------
+   فقط رنگ‌ها عوض می‌شود؛ هیچ چیزِ دیگری (چیدمان/اندازه) دست نمی‌خورد */
+:root[data-theme=light] .ac-title{color:var(--fg);text-shadow:none}
+:root[data-theme=light] .ac-sub{color:var(--fg2)}
+:root[data-theme=light] .ac-times{color:var(--fg2)}
+:root[data-theme=light] .ac-track{background:rgba(23,23,28,.16)}
+:root[data-theme=light] .ac-fill{background:linear-gradient(270deg,rgba(23,23,28,.9),rgba(23,23,28,.66))}
+:root[data-theme=light] .ac-thumb{box-shadow:0 2rem 6rem rgba(23,23,28,.35),inset 0 0 0 1rem rgba(23,23,28,.14)}
+:root[data-theme=light] .ac-err{background:rgba(255,47,142,.1);color:#a3154e}
+/* نیمهٔ «بی‌صدا»ی قهوه‌وشیر + جداکننده — روی کارت روشن دیده شود */
+:root[data-theme=light] .coffee-milk{--cm-milk-fill:rgba(23,23,28,.1);--cm-milk-word:rgba(23,23,28,.66);--cm-milk-num:rgba(23,23,28,.66);--cm-rule:rgba(23,23,28,.3)}
+
+/* ---------- کارت ویدیو — پوستر + پخش شیشه‌ای + کنترل مینیمال ----------
+   position:relative الزامی است: video/vc-big/vc-bar همه absolute داخل همین کارت‌اند؛
+   بدون آن از کارت فرار می‌کنند و روی کارت پست می‌افتند (توهمِ توهم) */
+.vcard{position:relative;border-radius:22rem;overflow:hidden;background:rgba(0,0,0,.5);aspect-ratio:16/9;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.16)}
+@supports not (aspect-ratio:1){.vcard{height:220rem}}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vc-big{position:absolute;inset:0;z-index:2;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.4));color:#fff;transition:transform .15s ease}
+.vc-big:active{transform:scale(.985)}
+.vc-big i{width:62rem;height:62rem;border-radius:50%;display:grid;place-items:center;background:rgba(18,18,22,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10rem 24rem rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.vc-big i svg{width:24rem;height:24rem;margin-right:3rem}
+.vc-surface{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
+.vc-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8rem;padding:10rem 12rem 10rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));color:#fff}
+.vc-t{font:600 10.5rem "Croissant";font-variant-numeric:tabular-nums;opacity:.92;flex:none}
+.vc-seek{flex:1;height:20rem;display:flex;align-items:center;cursor:pointer;touch-action:none;min-width:0}
+.vc-track{position:relative;width:100%;height:5rem;border-radius:3rem;background:rgba(255,255,255,.28)}
+.vc-fill{position:absolute;top:0;bottom:0;right:0;border-radius:3rem;background:#fff}
+.vc-btn{width:32rem;height:32rem;flex:none;border:0;border-radius:10rem;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.24);transition:transform .15s ease}
+.vc-btn:active{transform:scale(.88)}
+.vc-btn svg{width:15rem;height:15rem}
+
+/* ---------- بینندهٔ درون‌اپ (عکس/ویدیو) — بدون خروج از اپ ---------- */
+.mvov{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;background:rgba(6,6,10,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mv-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10rem;padding:calc(14rem + env(safe-area-inset-top,0px)) 16rem 10rem}
+.mv-t{flex:1;min-width:0;font:700 13.5rem "Croissant";color:rgba(255,255,255,.88);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-x{flex:none;width:40rem;height:40rem;border:0;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1rem rgba(255,255,255,.18);transition:transform .15s ease}
+.mv-x:active{transform:scale(.9)}
+.mv-x svg{width:17rem;height:17rem}
+.mv-body{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;padding:12rem 16rem}
+.mv-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14rem;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform;box-shadow:0 24rem 60rem rgba(0,0,0,.5)}
+.mv-zoomed{cursor:grab}
+.mv-vid{max-width:100%;max-height:100%;border-radius:18rem;background:#000;box-shadow:0 30rem 80rem rgba(0,0,0,.6)}
+.mv-cap{position:relative;z-index:2;text-align:center;font:500 12.5rem/1.7 "Croissant";color:rgba(255,255,255,.62);padding:10rem 20rem calc(18rem + env(safe-area-inset-bottom,0px))}
+
+/* ---------- جست‌وجو ---------- */
+.sr{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;background:var(--bg-screen);padding:calc(20rem + env(safe-area-inset-top,0px)) 16rem 130rem}
+.srbar{display:flex;align-items:center;gap:10rem;height:58rem;padding-inline:16rem;border-radius:19rem;background:var(--input);box-shadow:inset 0 0 0 1rem var(--line)}
+.srbar .srico{width:20rem;height:20rem;color:var(--fg3);flex:none;display:grid}
+.srbar input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--fg);font:500 16rem "Croissant";outline:0}
+.srbar input::placeholder{color:var(--fg3)}
+.srbar .xbtn{position:static;width:36rem;height:36rem;flex:none}
+.srchips{display:flex;gap:8rem;flex-wrap:wrap;margin:14rem 4rem}
+.srcount{color:var(--fg2);font:500 13rem "Croissant";margin:2rem 6rem 12rem}
+.srres{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:12rem}
+.srres::-webkit-scrollbar{display:none}
+.srres .post{border:0;cursor:pointer;text-align:start}
+.goedit{position:absolute;top:14rem;left:14rem;width:16rem;height:16rem;opacity:.75}
+mark{background:rgba(255,255,255,.35);color:inherit;border-radius:4rem;padding-inline:2rem}
+:root[data-theme=light] mark{background:rgba(255,47,142,.2)}
+
+/* ---------- تنظیمات ---------- */
+.setov{position:absolute;inset:0;z-index:40}
+.setsh{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;scrollbar-width:none;border:2rem solid transparent;border-bottom:0;border-radius:44rem 44rem 0 0;color:var(--fg);background:linear-gradient(var(--sheet),var(--sheet)) padding-box,linear-gradient(180deg,var(--edge) 0,rgba(255,255,255,.4) 12%,rgba(255,255,255,0) 36%) border-box;padding:30rem 22rem calc(30rem + env(safe-area-inset-bottom,0px))}
+.setsh::-webkit-scrollbar{display:none}
+.setsh h2{margin:0 0 6rem;text-align:center;font:900 25rem/1.4 "Croissant"}
+.sgroup{margin-top:22rem}
+.sgroup h3{display:flex;gap:8rem;align-items:center;font:700 13.5rem "Croissant";color:var(--fg3);margin:0 0 10rem}
+:root[data-theme=light] .sgroup h3{color:rgba(23,23,28,.6)}
+.sgroup h3 svg{width:15rem;height:15rem}
+.srow{display:flex;align-items:center;gap:12rem;padding:12rem;border-radius:18rem;background:var(--card2);box-shadow:inset 0 0 0 1rem var(--line)}
+.sico{flex:none;width:38rem;height:38rem;border-radius:13rem;display:grid;place-items:center;color:#fff}
+.sico svg{width:19rem;height:19rem}
+.sinfo{flex:1;min-width:0}
+.sinfo b{font:700 15rem "Croissant"}
+.sinfo small{display:block;color:var(--fg3);font:500 11.5rem/1.6 "Croissant"}
+.swbtn{width:46rem;height:46rem;border:0;border-radius:15rem;display:grid;place-items:center;cursor:pointer;background:var(--btn-black);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.swbtn:active{transform:scale(.92)}
+.seg{display:flex;background:var(--input);border-radius:14rem;padding:4rem;box-shadow:inset 0 0 0 1rem var(--line)}
+.seg button{border:0;background:none;padding:0 13rem;height:34rem;border-radius:11rem;font:700 12rem "Croissant";color:var(--fg2);cursor:pointer}
+.seg button.on{background:var(--btn-black);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.sact{display:flex;align-items:center;gap:12rem;width:100%;padding:12rem;margin-bottom:8rem;border-radius:18rem;background:var(--card2);border:0;box-shadow:inset 0 0 0 1rem var(--line);cursor:pointer;color:var(--fg);text-decoration:none;font-family:"Croissant"}
+/* فاصلهٔ هم‌اندازهٔ بقیه بین کارتِ نسخه و کارت‌های بعدیِ «درباره» */
+.sgroup .srow + .sact{margin-top:8rem}
+.sact b{flex:1;text-align:start;font:700 14.5rem "Croissant"}
+.sico-go{color:var(--fg3)}
+.sico-go svg{width:16rem;height:16rem}
+.sstat{font:500 13rem "Croissant";color:var(--fg2);margin:0 6rem 10rem}
+.sfoot{text-align:center;color:var(--fg3);font:500 12rem "Croissant";margin:14rem 0 0}
+.steps{display:none}
+
+/* ---------- توست ---------- */
+.toast{position:absolute;z-index:50;left:0;right:0;margin:0 auto;width:max-content;max-width:84%;top:calc(88rem + env(safe-area-inset-top,0px));padding:12rem 20rem;border-radius:20rem;visibility:hidden;color:#fff;font:700 13.5rem/1.5 "Croissant";background:var(--toast-bg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10rem 24rem rgba(0,0,0,.5);pointer-events:none}
+
+/* ---------- توست — یک انیمیشن یک‌بارمصرف CSS (جایگزین gsap) ---------- */
+.toast.run{visibility:visible;animation:toast-pop 2.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes toast-pop{0%{opacity:0;transform:translateY(14px)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(8px)}}

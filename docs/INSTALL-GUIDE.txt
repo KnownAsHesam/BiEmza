@@ -1,0 +1,26 @@
+BiEmza — Install Guide
+======================
+
+ANDROID (phones & tablets)
+--------------------------
+1. Download the APK that matches your device:
+   - BiEmza-<version>-android-arm64-v8a.apk   (modern 64-bit phones and tablets)
+   - BiEmza-<version>-android-armeabi-v7a.apk (older 32-bit devices)
+   - BiEmza-<version>-android-universal.apk   (any Android device)
+2. Open the file and allow "Install from unknown sources" once.
+3. The app installs like any native app; the label under the icon is "BiEmza".
+
+iOS (iPhone & iPad)
+-------------------
+1. Download the unsigned IPA: BiEmza-<version>-ios-iphone-ipad-arm64.ipa
+2. Apple requires a personal signature to install, so sideload it with your
+   own Apple ID using Sideloadly (Windows/macOS) or AltStore:
+   - Connect the device, choose the IPA, enter your Apple ID, start.
+   - Free Apple IDs give a 7-day certificate (re-sideload to renew);
+     a paid Apple Developer account lasts a year.
+3. On the device: Settings > General > VPN & Device Management >
+   trust your Apple ID profile, then open the app.
+4. The label under the icon is "BiEmza".
+
+The app is fully offline: no account, no server, no tracking.
+Source: https://github.com/KnownAsHesam/BiEmza (MIT license)

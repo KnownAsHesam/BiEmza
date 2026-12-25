@@ -1,0 +1,15 @@
+{
+  "name": "biemza",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "tauri": "tauri",
+    "ios:init": "tauri ios init",
+    "ios:dev": "tauri ios dev",
+    "ios:build": "tauri ios build",
+    "ios:build:nosign": "tauri ios build --target aarch64 --no-sign"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

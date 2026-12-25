@@ -1,0 +1,8 @@
+/* ============================================================
+   بی‌امضا — globals.css (Next.js App Router)
+   لایه‌ها: Tailwind 4 (بدون preflight) → base → app → site
+   ============================================================ */
+@import "./tw-import.css";
+@import "./base.css";
+@import "./app.css";
+@import "./site.css";

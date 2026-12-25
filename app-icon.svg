@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-24 -24 48 48">
+  <rect x="-24" y="-24" width="48" height="48" fill="#0B0B0D"/>
+  <g fill="#FF2F8E" transform="scale(0.68)">
+    <path d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(90)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(180)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(270)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(45) scale(0.72)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(135) scale(0.72)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(225) scale(0.72)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <path transform="rotate(315) scale(0.72)" d="M 0,-1 C 4.5,-7 5.5,-15 0,-22 C -5.5,-15 -4.5,-7 0,-1 Z"/>
+    <circle r="2.6"/></g>
+</svg>

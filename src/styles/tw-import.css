@@ -1,0 +1,4 @@
+/* Tailwind CSS 4 — فقط موتور یوتیلیتی‌ها (بدون preflight؛ ریست مخصوص خودمان در base.css است)
+   استفادهٔ پروژه: کلاس‌های یوتیلیتی در کامپوننت‌ها؛ طراحی اصلی دست‌نخورده با CSS کاستوم */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
